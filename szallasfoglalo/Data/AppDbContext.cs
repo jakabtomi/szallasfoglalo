@@ -90,6 +90,7 @@ public class AppDbContext : DbContext
             {
                 t.HasCheckConstraint("CK_Review_Rating", "Rating >= 1 AND Rating <= 5");
             });
+                    SeedData.Seed(modelBuilder);
         });
     }
 }
