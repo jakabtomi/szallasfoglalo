@@ -2,9 +2,9 @@
 
 public enum BookingStatus
 {
-    Pending,     // függő
-    Confirmed,   // megerősített
-    CheckedIn,   // bejelentkezett
-    CheckedOut,  // kijelentkezett
-    Cancelled    // lemondott
+    Pending,     
+    Confirmed,   
+    CheckedIn,   
+    CheckedOut,  
+    Cancelled   
 }

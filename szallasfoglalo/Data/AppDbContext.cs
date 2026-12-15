@@ -18,7 +18,7 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        // ---- RoomType ----
+        // roomtype
         modelBuilder.Entity<RoomType>(entity =>
         {
             entity.Property(r => r.Name).IsRequired().HasMaxLength(50);
@@ -32,20 +32,19 @@ public class AppDbContext : DbContext
             });
         });
 
-        // ---- Room ----
+        // room
         modelBuilder.Entity<Room>(entity =>
         {
             entity.Property(r => r.Number).IsRequired().HasMaxLength(10);
             entity.HasIndex(r => r.Number).IsUnique();
 
-            // Szobatípus nem törölhető, ha van hozzá szoba
             entity.HasOne(r => r.RoomType)
                   .WithMany(t => t.Rooms)
                   .HasForeignKey(r => r.RoomTypeId)
                   .OnDelete(DeleteBehavior.Restrict);
         });
 
-        // ---- Guest ----
+        // guest
         modelBuilder.Entity<Guest>(entity =>
         {
             entity.Property(g => g.Name).IsRequired().HasMaxLength(100);
@@ -54,13 +53,11 @@ public class AppDbContext : DbContext
             entity.Property(g => g.Phone).HasMaxLength(30);
         });
 
-        // ---- Booking ----
+//booking
         modelBuilder.Entity<Booking>(entity =>
         {
-            // Az állapotot szövegként tároljuk, így olvashatóbb az adatbázisban
             entity.Property(b => b.Status).HasConversion<string>().HasMaxLength(20);
 
-            // Szoba és vendég nem törölhető, ha van hozzá foglalás
             entity.HasOne(b => b.Room)
                   .WithMany(r => r.Bookings)
                   .HasForeignKey(b => b.RoomId)
@@ -79,12 +76,11 @@ public class AppDbContext : DbContext
             });
         });
 
-        // ---- Review ----
+        // Review
         modelBuilder.Entity<Review>(entity =>
         {
             entity.Property(r => r.Comment).HasMaxLength(1000);
 
-            // Egy foglaláshoz legfeljebb egy értékelés (egy-az-egyhez kapcsolat, egyedi BookingId)
             entity.HasOne(r => r.Booking)
                   .WithOne(b => b.Review)
                   .HasForeignKey<Review>(r => r.BookingId)
