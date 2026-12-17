@@ -1,25 +1,25 @@
-@baseUrl = http://localhost:5000/api
+@baseUrl = http://localhost:5080/api
 
 ### Szabad szobak keresese - sikeres esetek
 
-GET {{baseUrl}}/rooms/available?checkIn=2025-02-01&checkOut=2025-02-05&requiredCapacity=2
+GET {{baseUrl}}/rooms/available?checkIn=2027-01-03&checkOut=2027-01-05&requiredCapacity=2
 Accept: application/json
 
 ###
 
-GET {{baseUrl}}/rooms/available?checkIn=2025-03-01&checkOut=2025-03-10&requiredCapacity=4
+GET {{baseUrl}}/rooms/available?checkIn=2027-01-03&checkOut=2027-01-05&requiredCapacity=4
 Accept: application/json
 
 ###
 
 ### Szabad szobak keresese - hibas esetek
 
-GET {{baseUrl}}/rooms/available?checkIn=2025-02-05&checkOut=2025-02-01&requiredCapacity=2
+GET {{baseUrl}}/rooms/available?checkIn=2027-01-05&checkOut=2027-01-01&requiredCapacity=2
 Accept: application/json
 
 ###
 
-GET {{baseUrl}}/rooms/available?checkIn=2025-02-01&checkOut=2025-02-05&requiredCapacity=0
+GET {{baseUrl}}/rooms/available?checkIn=2027-01-03&checkOut=2027-01-05&requiredCapacity=0
 Accept: application/json
 
 ###
@@ -47,7 +47,7 @@ Accept: application/json
 
 ### Foglalások listája - szűrés dátumtartomány szerint
 
-GET {{baseUrl}}/bookings?checkInFrom=2025-02-01&checkInTo=2025-02-28
+GET {{baseUrl}}/bookings?checkInFrom=2027-01-01&checkInTo=2027-01-31
 Accept: application/json
 
 ###
@@ -80,9 +80,9 @@ Content-Type: application/json
 
 {
   "guestId": 1,
-  "roomId": 1,
-  "checkIn": "2025-04-01",
-  "checkOut": "2025-04-05",
+  "roomId": 3,
+  "checkIn": "2027-01-04",
+  "checkOut": "2027-01-08",
   "numberOfGuests": 2
 }
 
@@ -96,9 +96,9 @@ Content-Type: application/json
 {
   "guestId": 9999,
   "roomId": 1,
-  "checkIn": "2025-04-01",
-  "checkOut": "2025-04-05",
-  "numberOfGuests": 2
+  "checkIn": "2027-01-04",
+  "checkOut": "2027-01-08",
+  "numberOfGuests": 1
 }
 
 ###
@@ -111,8 +111,8 @@ Content-Type: application/json
 {
   "guestId": 1,
   "roomId": 9999,
-  "checkIn": "2025-04-01",
-  "checkOut": "2025-04-05",
+  "checkIn": "2027-01-04",
+  "checkOut": "2027-01-08",
   "numberOfGuests": 2
 }
 
@@ -125,9 +125,9 @@ Content-Type: application/json
 
 {
   "guestId": 1,
-  "roomId": 2,
-  "checkIn": "2025-04-01",
-  "checkOut": "2025-04-05",
+  "roomId": 7,
+  "checkIn": "2027-01-04",
+  "checkOut": "2027-01-08",
   "numberOfGuests": 2
 }
 
@@ -140,9 +140,9 @@ Content-Type: application/json
 
 {
   "guestId": 1,
-  "roomId": 1,
-  "checkIn": "2025-04-01",
-  "checkOut": "2025-04-05",
+  "roomId": 3,
+  "checkIn": "2027-01-04",
+  "checkOut": "2027-01-08",
   "numberOfGuests": 10
 }
 
@@ -156,9 +156,9 @@ Content-Type: application/json
 {
   "guestId": 1,
   "roomId": 1,
-  "checkIn": "2025-04-05",
-  "checkOut": "2025-04-01",
-  "numberOfGuests": 2
+  "checkIn": "2027-01-08",
+  "checkOut": "2027-01-04",
+  "numberOfGuests": 1
 }
 
 ###
@@ -171,8 +171,8 @@ Content-Type: application/json
 {
   "guestId": 2,
   "roomId": 1,
-  "checkIn": "2025-02-01",
-  "checkOut": "2025-02-05",
+  "checkIn": "2027-02-05",
+  "checkOut": "2027-02-07",
   "numberOfGuests": 1
 }
 
@@ -180,7 +180,7 @@ Content-Type: application/json
 
 ### Foglalás státusza frissítése - sikeres (Pending -> Confirmed)
 
-PATCH {{baseUrl}}/bookings/1
+PATCH {{baseUrl}}/bookings/9
 Content-Type: application/json
 
 {
@@ -191,7 +191,7 @@ Content-Type: application/json
 
 ### Foglalás státusza frissítése - Confirmed -> CheckedIn
 
-PATCH {{baseUrl}}/bookings/1
+PATCH {{baseUrl}}/bookings/9
 Content-Type: application/json
 
 {
@@ -202,7 +202,7 @@ Content-Type: application/json
 
 ### Foglalás státusza frissítése - CheckedIn -> CheckedOut
 
-PATCH {{baseUrl}}/bookings/1
+PATCH {{baseUrl}}/bookings/9
 Content-Type: application/json
 
 {
@@ -213,7 +213,7 @@ Content-Type: application/json
 
 ### Foglalás státusza frissítése - Cancelled
 
-PATCH {{baseUrl}}/bookings/1
+PATCH {{baseUrl}}/bookings/8
 Content-Type: application/json
 
 {
@@ -224,7 +224,7 @@ Content-Type: application/json
 
 ### Foglalás státusza frissítése - hibás átmenet (CheckedOut -> Pending)
 
-PATCH {{baseUrl}}/bookings/1
+PATCH {{baseUrl}}/bookings/9
 Content-Type: application/json
 
 {
@@ -252,13 +252,13 @@ DELETE {{baseUrl}}/bookings/11
 
 ### Foglalás törlése - sikeres (Cancelled)
 
-DELETE {{baseUrl}}/bookings/10
+DELETE {{baseUrl}}/bookings/6
 
 ###
 
 ### Foglalás törlése - nem lehet törölni (Confirmed)
 
-DELETE {{baseUrl}}/bookings/1
+DELETE {{baseUrl}}/bookings/10
 
 ###
 
@@ -277,7 +277,7 @@ Accept: application/json
 
 ### Kimutatás - Foglaltság szobatípusonként (szűrésvel)
 
-GET {{baseUrl}}/reports/occupancy-by-roomtype?checkInFrom=2025-02-01&checkInTo=2025-02-28
+GET {{baseUrl}}/reports/occupancy-by-roomtype?checkInFrom=2027-01-01&checkInTo=2027-01-31
 Accept: application/json
 
 ###
@@ -291,7 +291,7 @@ Accept: application/json
 
 ### Kimutatás - Bevétel időszakonként (szűrésvel)
 
-GET {{baseUrl}}/reports/revenue-by-period?periodStart=2025-02-01&periodEnd=2025-02-28
+GET {{baseUrl}}/reports/revenue-by-period?periodStart=2026-06-01&periodEnd=2026-09-30
 Accept: application/json
 
 ###
