@@ -1,0 +1,59 @@
+@baseUrl = http://localhost:5080
+
+### Lista (alapból a legújabb elöl) -> 200
+GET {{baseUrl}}/api/reviews
+
+### Szűrés szobára és minimum értékelésre, értékelés szerint rendezve -> 200
+GET {{baseUrl}}/api/reviews?roomId=3&minRating=4&sortBy=rating&desc=true
+
+### Egy értékelés -> 200
+GET {{baseUrl}}/api/reviews/1
+
+### Nem létező értékelés -> 404
+GET {{baseUrl}}/api/reviews/999
+
+### Új értékelés kijelentkezett foglalásra (a 4-es foglalásnak még nincs) -> 201
+POST {{baseUrl}}/api/reviews
+Content-Type: application/json
+
+{
+  "bookingId": 4,
+  "rating": 4,
+  "comment": "Kellemes tartózkodás."
+}
+
+### Foglalás még nem zárult le (7-es: bejelentkezett) -> 422
+POST {{baseUrl}}/api/reviews
+Content-Type: application/json
+
+{
+  "bookingId": 7,
+  "rating": 5
+}
+
+### A foglaláshoz már van értékelés (1-es) -> 409
+POST {{baseUrl}}/api/reviews
+Content-Type: application/json
+
+{
+  "bookingId": 1,
+  "rating": 2
+}
+
+### Hibás pontszám (1 és 5 között lehet) -> 400
+POST {{baseUrl}}/api/reviews
+Content-Type: application/json
+
+{
+  "bookingId": 5,
+  "rating": 6
+}
+
+### Nem létező foglalás -> 400
+POST {{baseUrl}}/api/reviews
+Content-Type: application/json
+
+{
+  "bookingId": 999,
+  "rating": 3
+}
