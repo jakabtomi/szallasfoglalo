@@ -1,0 +1,47 @@
+ÖNÉRTÉKELÉS – Foglalások kezelése
+
+A projektben a szállásfoglalási rendszer foglalásokhoz kapcsolódó
+funkcióinak megvalósítása volt a feladatom. A munkám során arra
+törekedtem, hogy ne csak az alapvető adatkezelési műveletek működjenek,
+hanem a foglalások kezelése a szálláshely valós működéséhez igazodó
+üzleti szabályokat is betartsa.
+
+Elkészítettem a foglalások létrehozásához, lekérdezéséhez, módosításához
+és törléséhez szükséges API-funkciókat, valamint a hozzájuk tartozó
+DTO-kat. Külön figyelmet fordítottam arra, hogy a listázás több szempont
+szerint szűrhető és rendezhető legyen, továbbá lapozást és találatszámot
+is biztosítson. Fontos szempont volt, hogy a szűrés és a lapozás ne az
+alkalmazás memóriájában, hanem az adatbázisban történjen az EF Core
+lekérdezéseivel.
+
+A foglalások üzleti szabályait egy külön szolgáltatásba szerveztem, így
+ezek nem a kontrollerben, szétszórtan szerepelnek. Ennek részeként
+kezeltem többek között az időszakok ütközését, az aktív szobák
+foglalhatóságát, a szobakapacitás ellenőrzését, a teljes ár kiszámítását
+és a foglalási állapotok szabályos változtatását. Megvalósítottam a
+szabad szobák keresését, valamint az adatbázisban végrehajtott összesítő
+lekérdezéseket is, például a szobatípusonkénti foglaltságra, az
+időszakos bevételre, az átlagos értékelésekre és a legtöbbet foglaló
+vendégekre vonatkozóan.
+
+A feladat során az egyik fontos kihívást az jelentette, hogy a különböző
+üzleti szabályokat egymással összhangban kellett érvényesíteni, és a
+hibás kérésekre megfelelő HTTP-státuszkódokkal, érthető hibaüzenetekkel
+kellett válaszolni. Emellett oda kellett figyelnem arra is, hogy az EF
+Core-lekérdezések valóban adatbázisoldalon fussanak, ne pedig előbb
+minden adatot betöltsenek, és csak utána történjen a szűrés vagy a
+lapozás.
+
+A működés ellenőrzéséhez külön HTTP-tesztfájlt készítettem sikeres és
+hibás példákkal, a README-ben pedig dokumentáltam a foglalások üzleti
+szabályait és a kapcsolódó végpontokat. A munkából sokat tanultam a
+rétegek közötti felelősségmegosztásról, a függőséginjektálásról, a DTO-k
+használatáról, valamint az adatbázisoldali lekérdezések és az
+API-hibakezelés kialakításáról.
+
+Utólag a fejlesztést még tovább javítanám több automatizált teszttel,
+különösen a foglalási időszakok ütközésének, az állapotváltozásoknak és
+a határeseteknek az ellenőrzésére. Összességében úgy gondolom, hogy a
+feladatommal a rendszer fontos részét sikerült megvalósítanom, és közben
+jobban megértettem, hogyan épül fel egy összetettebb ASP.NET Core Web
+API üzleti logikája.
