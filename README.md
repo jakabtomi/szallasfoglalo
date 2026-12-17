@@ -292,3 +292,27 @@ Státuszkódok: `200` siker, `201` létrehozva, `204` módosítva/törölve, `40
 * w3schools
 * &#x20;A kód elkészítéséhez ai claude és gemini segítségét használtam; a kódot átnéztem és megértettem.
 
+
+
+Önértékelés
+
+
+
+A projektet ketten csináltuk. Az én részem az adatbázis (entitások, megszorítások, migrációk, kezdeti adatok), a szobatípusok, szobák és vendégek kezelése, az értékelések, a README és a hozzájuk tartozó .http tesztek volt. A foglalásokat és a kimutatásokat a csapattársam csinálta.
+
+
+
+Mi sikerült: Az adatbázis migrációkkal jön létre, és a megszorítások az adatbázisban is működnek. A listák szűrhetők, rendezhetők és lapozhatók. Az API DTO-kat ad vissza, és külön státuszkódot ad a hibákra (404, 409, 422). A törlésnél úgy döntöttem, hogy kapcsolódó adat mellett nem lehet törölni, hogy a foglalási előzmények megmaradjanak.
+
+
+
+Mi okozott nehézséget: A .http fájlt először nem értettem majd többszöri ai segitségel sikerült csak. A Gitnél egy ágváltás után egy fájl eltűnt, és a commitjaimat sem láttam a profilomon, mert rossz név volt beállítva. A migrációkat csak lassan értettem meg.
+
+
+
+AI-segítség: A kód elkészítéséhez és a hibák megértéséhez ai gemini meg claude segítségét használtam. A kódot átolvastam és kipróbáltam.
+
+
+
+Mit csinálnék másképp: Az .http fájlt már az elején elkezdeném használni, és írnék automatizált teszteket is.
+
