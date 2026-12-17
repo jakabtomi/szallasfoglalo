@@ -14,9 +14,33 @@ Az alkalmazás automatikusan futtatja a migrációkat, feltölti az adatbázist 
 
 ## Adatmodell
 
-5 tábla: RoomType, Room, Guest, Booking, Review. Kapcsolatok: RoomType–Room (1:N), Room–Booking (1:N), Guest–Booking (1:N), Booking–Review (1:1).
-
-ER diagram: a `szallasfoglalo/data/` mappában található.
+```
+┌─────────────┐         ┌──────────┐         ┌─────────────────┐
+│  RoomType   │         │   Room   │         │    Booking      │
+├─────────────┤         ├──────────┤         ├─────────────────┤
+│ Id (PK)     │◄───1:N──│ Id (PK)  │◄───1:N──│ Id (PK)         │
+│ Name        │         │ Number   │         │ GuestId (FK)    │
+│ Capacity    │         │ Floor    │         │ RoomId (FK)     │
+│ PricePerNi. │         │ TypeId   │         │ CheckIn (Date)  │
+│ Description │         │ IsActive │         │ CheckOut (Date) │
+└─────────────┘         └──────────┘         │ NumberOfGuests  │
+                                             │ Status (Enum)   │
+                                             │ TotalPrice      │
+                                             │ CreatedAt       │
+                                             └────────┬────────┘
+                                                      │1
+                        ┌───────────────────────1:1───┤
+                        │                             │
+                    ┌───┴─────────┐          ┌────────┴──────┐
+                    │   Guest     │          │    Review     │
+                    ├─────────────┤          ├───────────────┤
+                    │ Id (PK)     │          │ Id (PK)       │
+                    │ Name        │1:N       │ BookingId (FK)│
+                    │ Email       │◄─────────│ Rating (1-5)  │
+                    │ Phone       │          │ Comment       │
+                    │ RegisteredAt│          │ CreatedAt     │
+                    └─────────────┘          └───────────────┘
+```
 
 ---
 
