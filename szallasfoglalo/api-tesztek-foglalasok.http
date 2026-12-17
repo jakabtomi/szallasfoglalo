@@ -1,0 +1,316 @@
+@baseUrl = http://localhost:5000/api
+
+### Szabad szobak keresese - sikeres esetek
+
+GET {{baseUrl}}/rooms/available?checkIn=2025-02-01&checkOut=2025-02-05&requiredCapacity=2
+Accept: application/json
+
+###
+
+GET {{baseUrl}}/rooms/available?checkIn=2025-03-01&checkOut=2025-03-10&requiredCapacity=4
+Accept: application/json
+
+###
+
+### Szabad szobak keresese - hibas esetek
+
+GET {{baseUrl}}/rooms/available?checkIn=2025-02-05&checkOut=2025-02-01&requiredCapacity=2
+Accept: application/json
+
+###
+
+GET {{baseUrl}}/rooms/available?checkIn=2025-02-01&checkOut=2025-02-05&requiredCapacity=0
+Accept: application/json
+
+###
+
+### Foglalás lekérése - sikeres
+
+GET {{baseUrl}}/bookings/1
+Accept: application/json
+
+###
+
+### Foglalás lekérése - nem létezik
+
+GET {{baseUrl}}/bookings/9999
+Accept: application/json
+
+###
+
+### Foglalások listája - alapértelmezett
+
+GET {{baseUrl}}/bookings
+Accept: application/json
+
+###
+
+### Foglalások listája - szűrés dátumtartomány szerint
+
+GET {{baseUrl}}/bookings?checkInFrom=2025-02-01&checkInTo=2025-02-28
+Accept: application/json
+
+###
+
+### Foglalások listája - szűrés státusz szerint
+
+GET {{baseUrl}}/bookings?status=Confirmed
+Accept: application/json
+
+###
+
+### Foglalások listája - szűrés vendég szerint
+
+GET {{baseUrl}}/bookings?guestId=1
+Accept: application/json
+
+###
+
+### Foglalások listája - lapozás
+
+GET {{baseUrl}}/bookings?pageNumber=2&pageSize=5
+Accept: application/json
+
+###
+
+### Foglalás létrehozása - sikeres
+
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{
+  "guestId": 1,
+  "roomId": 1,
+  "checkIn": "2025-04-01",
+  "checkOut": "2025-04-05",
+  "numberOfGuests": 2
+}
+
+###
+
+### Foglalás létrehozása - nem létezik a vendég
+
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{
+  "guestId": 9999,
+  "roomId": 1,
+  "checkIn": "2025-04-01",
+  "checkOut": "2025-04-05",
+  "numberOfGuests": 2
+}
+
+###
+
+### Foglalás létrehozása - nem létezik a szoba
+
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{
+  "guestId": 1,
+  "roomId": 9999,
+  "checkIn": "2025-04-01",
+  "checkOut": "2025-04-05",
+  "numberOfGuests": 2
+}
+
+###
+
+### Foglalás létrehozása - szoba nem aktív
+
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{
+  "guestId": 1,
+  "roomId": 2,
+  "checkIn": "2025-04-01",
+  "checkOut": "2025-04-05",
+  "numberOfGuests": 2
+}
+
+###
+
+### Foglalás létrehozása - túl sok vendég
+
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{
+  "guestId": 1,
+  "roomId": 1,
+  "checkIn": "2025-04-01",
+  "checkOut": "2025-04-05",
+  "numberOfGuests": 10
+}
+
+###
+
+### Foglalás létrehozása - hibás dátumok (checkIn >= checkOut)
+
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{
+  "guestId": 1,
+  "roomId": 1,
+  "checkIn": "2025-04-05",
+  "checkOut": "2025-04-01",
+  "numberOfGuests": 2
+}
+
+###
+
+### Foglalás létrehozása - szoba már foglalt (ütközés)
+
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{
+  "guestId": 2,
+  "roomId": 1,
+  "checkIn": "2025-02-01",
+  "checkOut": "2025-02-05",
+  "numberOfGuests": 1
+}
+
+###
+
+### Foglalás státusza frissítése - sikeres (Pending -> Confirmed)
+
+PATCH {{baseUrl}}/bookings/1
+Content-Type: application/json
+
+{
+  "status": "Confirmed"
+}
+
+###
+
+### Foglalás státusza frissítése - Confirmed -> CheckedIn
+
+PATCH {{baseUrl}}/bookings/1
+Content-Type: application/json
+
+{
+  "status": "CheckedIn"
+}
+
+###
+
+### Foglalás státusza frissítése - CheckedIn -> CheckedOut
+
+PATCH {{baseUrl}}/bookings/1
+Content-Type: application/json
+
+{
+  "status": "CheckedOut"
+}
+
+###
+
+### Foglalás státusza frissítése - Cancelled
+
+PATCH {{baseUrl}}/bookings/1
+Content-Type: application/json
+
+{
+  "status": "Cancelled"
+}
+
+###
+
+### Foglalás státusza frissítése - hibás átmenet (CheckedOut -> Pending)
+
+PATCH {{baseUrl}}/bookings/1
+Content-Type: application/json
+
+{
+  "status": "Pending"
+}
+
+###
+
+### Foglalás státusza frissítése - már lezárt foglalás lemondása
+
+PATCH {{baseUrl}}/bookings/5
+Content-Type: application/json
+
+{
+  "status": "Cancelled"
+}
+
+###
+
+### Foglalás törlése - sikeres (Pending)
+
+DELETE {{baseUrl}}/bookings/11
+
+###
+
+### Foglalás törlése - sikeres (Cancelled)
+
+DELETE {{baseUrl}}/bookings/10
+
+###
+
+### Foglalás törlése - nem lehet törölni (Confirmed)
+
+DELETE {{baseUrl}}/bookings/1
+
+###
+
+### Foglalás törlése - nem létezik
+
+DELETE {{baseUrl}}/bookings/9999
+
+###
+
+### Kimutatás - Foglaltság szobatípusonként
+
+GET {{baseUrl}}/reports/occupancy-by-roomtype
+Accept: application/json
+
+###
+
+### Kimutatás - Foglaltság szobatípusonként (szűrésvel)
+
+GET {{baseUrl}}/reports/occupancy-by-roomtype?checkInFrom=2025-02-01&checkInTo=2025-02-28
+Accept: application/json
+
+###
+
+### Kimutatás - Bevétel időszakonként
+
+GET {{baseUrl}}/reports/revenue-by-period
+Accept: application/json
+
+###
+
+### Kimutatás - Bevétel időszakonként (szűrésvel)
+
+GET {{baseUrl}}/reports/revenue-by-period?periodStart=2025-02-01&periodEnd=2025-02-28
+Accept: application/json
+
+###
+
+### Kimutatás - Átlagos értékelés szobánként
+
+GET {{baseUrl}}/reports/average-rating-by-room
+Accept: application/json
+
+###
+
+### Kimutatás - Legtöbbet foglaló vendégek
+
+GET {{baseUrl}}/reports/top-guests
+Accept: application/json
+
+###
+
+### Kimutatás - Legtöbbet foglaló vendégek (limit)
+
+GET {{baseUrl}}/reports/top-guests?limit=5
+Accept: application/json
