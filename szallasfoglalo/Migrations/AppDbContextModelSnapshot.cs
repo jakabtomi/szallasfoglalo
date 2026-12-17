@@ -63,6 +63,128 @@ namespace szallasfoglalo.Migrations
 
                             t.HasCheckConstraint("CK_Booking_TotalPrice", "TotalPrice >= 0");
                         });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CheckIn = new DateOnly(2026, 6, 10),
+                            CheckOut = new DateOnly(2026, 6, 13),
+                            CreatedAt = new DateTime(2026, 5, 20, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            GuestId = 1,
+                            NumberOfGuests = 1,
+                            RoomId = 1,
+                            Status = "CheckedOut",
+                            TotalPrice = 36000
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CheckIn = new DateOnly(2026, 7, 1),
+                            CheckOut = new DateOnly(2026, 7, 5),
+                            CreatedAt = new DateTime(2026, 6, 10, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            GuestId = 2,
+                            NumberOfGuests = 2,
+                            RoomId = 3,
+                            Status = "CheckedOut",
+                            TotalPrice = 72000
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CheckIn = new DateOnly(2026, 7, 15),
+                            CheckOut = new DateOnly(2026, 7, 20),
+                            CreatedAt = new DateTime(2026, 6, 25, 18, 20, 0, 0, DateTimeKind.Unspecified),
+                            GuestId = 3,
+                            NumberOfGuests = 4,
+                            RoomId = 6,
+                            Status = "CheckedOut",
+                            TotalPrice = 140000
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CheckIn = new DateOnly(2026, 8, 5),
+                            CheckOut = new DateOnly(2026, 8, 8),
+                            CreatedAt = new DateTime(2026, 7, 10, 8, 30, 0, 0, DateTimeKind.Unspecified),
+                            GuestId = 1,
+                            NumberOfGuests = 2,
+                            RoomId = 4,
+                            Status = "CheckedOut",
+                            TotalPrice = 54000
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CheckIn = new DateOnly(2026, 9, 10),
+                            CheckOut = new DateOnly(2026, 9, 14),
+                            CreatedAt = new DateTime(2026, 8, 15, 13, 10, 0, 0, DateTimeKind.Unspecified),
+                            GuestId = 4,
+                            NumberOfGuests = 5,
+                            RoomId = 8,
+                            Status = "CheckedOut",
+                            TotalPrice = 160000
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CheckIn = new DateOnly(2026, 10, 2),
+                            CheckOut = new DateOnly(2026, 10, 4),
+                            CreatedAt = new DateTime(2026, 9, 20, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            GuestId = 2,
+                            NumberOfGuests = 1,
+                            RoomId = 2,
+                            Status = "Cancelled",
+                            TotalPrice = 24000
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CheckIn = new DateOnly(2026, 12, 12),
+                            CheckOut = new DateOnly(2026, 12, 16),
+                            CreatedAt = new DateTime(2026, 11, 30, 15, 0, 0, 0, DateTimeKind.Unspecified),
+                            GuestId = 5,
+                            NumberOfGuests = 2,
+                            RoomId = 5,
+                            Status = "CheckedIn",
+                            TotalPrice = 72000
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CheckIn = new DateOnly(2026, 12, 28),
+                            CheckOut = new DateOnly(2027, 1, 2),
+                            CreatedAt = new DateTime(2026, 12, 1, 9, 45, 0, 0, DateTimeKind.Unspecified),
+                            GuestId = 3,
+                            NumberOfGuests = 2,
+                            RoomId = 3,
+                            Status = "Confirmed",
+                            TotalPrice = 90000
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CheckIn = new DateOnly(2027, 1, 10),
+                            CheckOut = new DateOnly(2027, 1, 13),
+                            CreatedAt = new DateTime(2026, 12, 10, 19, 0, 0, 0, DateTimeKind.Unspecified),
+                            GuestId = 4,
+                            NumberOfGuests = 3,
+                            RoomId = 6,
+                            Status = "Pending",
+                            TotalPrice = 84000
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CheckIn = new DateOnly(2027, 2, 5),
+                            CheckOut = new DateOnly(2027, 2, 7),
+                            CreatedAt = new DateTime(2026, 12, 5, 11, 30, 0, 0, DateTimeKind.Unspecified),
+                            GuestId = 5,
+                            NumberOfGuests = 1,
+                            RoomId = 1,
+                            Status = "Confirmed",
+                            TotalPrice = 24000
+                        });
                 });
 
             modelBuilder.Entity("Szallasfoglalo.Models.Guest", b =>
@@ -94,6 +216,46 @@ namespace szallasfoglalo.Migrations
                         .IsUnique();
 
                     b.ToTable("Guests");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Email = "anna.kovacs@example.com",
+                            Name = "Kovács Anna",
+                            Phone = "+36301234567",
+                            RegisteredAt = new DateTime(2026, 1, 15, 10, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Email = "peter.nagy@example.com",
+                            Name = "Nagy Péter",
+                            Phone = "+36209876543",
+                            RegisteredAt = new DateTime(2026, 2, 3, 14, 30, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Email = "eszter.szabo@example.com",
+                            Name = "Szabó Eszter",
+                            RegisteredAt = new DateTime(2026, 3, 20, 9, 15, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Email = "gabor.toth@example.com",
+                            Name = "Tóth Gábor",
+                            Phone = "+36701112233",
+                            RegisteredAt = new DateTime(2026, 5, 11, 16, 45, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Email = "lilla.horvath@example.com",
+                            Name = "Horváth Lilla",
+                            RegisteredAt = new DateTime(2026, 9, 2, 11, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
                 });
 
             modelBuilder.Entity("Szallasfoglalo.Models.Review", b =>
@@ -123,6 +285,40 @@ namespace szallasfoglalo.Migrations
                     b.ToTable("Reviews", t =>
                         {
                             t.HasCheckConstraint("CK_Review_Rating", "Rating >= 1 AND Rating <= 5");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            BookingId = 1,
+                            Comment = "Nagyon tiszta szoba, kedves személyzet.",
+                            CreatedAt = new DateTime(2026, 6, 14, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            Rating = 5
+                        },
+                        new
+                        {
+                            Id = 2,
+                            BookingId = 2,
+                            Comment = "Kényelmes ágy, csendes környék.",
+                            CreatedAt = new DateTime(2026, 7, 6, 9, 30, 0, 0, DateTimeKind.Unspecified),
+                            Rating = 4
+                        },
+                        new
+                        {
+                            Id = 3,
+                            BookingId = 3,
+                            Comment = "Tökéletes családi nyaraláshoz.",
+                            CreatedAt = new DateTime(2026, 7, 21, 20, 0, 0, 0, DateTimeKind.Unspecified),
+                            Rating = 5
+                        },
+                        new
+                        {
+                            Id = 4,
+                            BookingId = 5,
+                            Comment = "Szép apartman, de a wifi lassú volt.",
+                            CreatedAt = new DateTime(2026, 9, 15, 8, 0, 0, 0, DateTimeKind.Unspecified),
+                            Rating = 3
                         });
                 });
 
@@ -154,6 +350,72 @@ namespace szallasfoglalo.Migrations
                     b.HasIndex("RoomTypeId");
 
                     b.ToTable("Rooms");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Floor = 1,
+                            IsActive = true,
+                            Number = "101",
+                            RoomTypeId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Floor = 1,
+                            IsActive = true,
+                            Number = "102",
+                            RoomTypeId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Floor = 1,
+                            IsActive = true,
+                            Number = "103",
+                            RoomTypeId = 2
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Floor = 2,
+                            IsActive = true,
+                            Number = "201",
+                            RoomTypeId = 2
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Floor = 2,
+                            IsActive = true,
+                            Number = "202",
+                            RoomTypeId = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Floor = 2,
+                            IsActive = true,
+                            Number = "203",
+                            RoomTypeId = 3
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Floor = 3,
+                            IsActive = false,
+                            Number = "301",
+                            RoomTypeId = 3
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Floor = 3,
+                            IsActive = true,
+                            Number = "302",
+                            RoomTypeId = 4
+                        });
                 });
 
             modelBuilder.Entity("Szallasfoglalo.Models.RoomType", b =>
@@ -187,6 +449,40 @@ namespace szallasfoglalo.Migrations
                             t.HasCheckConstraint("CK_RoomType_Capacity", "Capacity >= 1 AND Capacity <= 10");
 
                             t.HasCheckConstraint("CK_RoomType_Price", "PricePerNight > 0");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Capacity = 1,
+                            Description = "Kisebb szoba egy főre.",
+                            Name = "Egyágyas",
+                            PricePerNight = 12000
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Capacity = 2,
+                            Description = "Kényelmes szoba két főre.",
+                            Name = "Kétágyas",
+                            PricePerNight = 18000
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Capacity = 4,
+                            Description = "Nagyobb szoba családoknak.",
+                            Name = "Családi",
+                            PricePerNight = 28000
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Capacity = 6,
+                            Description = "Különálló hálóval és nappalival.",
+                            Name = "Apartman",
+                            PricePerNight = 40000
                         });
                 });
 

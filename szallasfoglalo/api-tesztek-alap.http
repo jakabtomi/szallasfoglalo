@@ -1,0 +1,192 @@
+@baseUrl = http://localhost:5080
+
+###  SZOBATÍPUSOK 
+
+### Lista (alapértelmezett lapozás, névsor szerint) -> 200
+GET {{baseUrl}}/api/roomtypes
+
+### Szűrés és rendezés: legalább 2 fős típusok, ár szerint csökkenően -> 200
+GET {{baseUrl}}/api/roomtypes?minCapacity=2&sortBy=price&desc=true&page=1&pageSize=2
+
+### Egy szobatípus -> 200
+GET {{baseUrl}}/api/roomtypes/1
+
+### Nem létező szobatípus -> 404
+GET {{baseUrl}}/api/roomtypes/999
+
+### Új szobatípus -> 201
+POST {{baseUrl}}/api/roomtypes
+Content-Type: application/json
+
+{
+  "name": "Tetőtéri",
+  "capacity": 3,
+  "pricePerNight": 22000,
+  "description": "Hangulatos tetőtéri szoba."
+}
+
+### Hibás adat (a férőhely 1 és 10 között lehet) -> 400
+POST {{baseUrl}}/api/roomtypes
+Content-Type: application/json
+
+{
+  "name": "Hibás",
+  "capacity": 20,
+  "pricePerNight": 10000
+}
+
+### Már létező név -> 409
+POST {{baseUrl}}/api/roomtypes
+Content-Type: application/json
+
+{
+  "name": "Egyágyas",
+  "capacity": 1,
+  "pricePerNight": 13000
+}
+
+### Módosítás -> 204
+PUT {{baseUrl}}/api/roomtypes/1
+Content-Type: application/json
+
+{
+  "name": "Egyágyas",
+  "capacity": 1,
+  "pricePerNight": 13000,
+  "description": "Kisebb szoba egy főre."
+}
+
+### Törlés, de van hozzá szoba -> 409
+DELETE {{baseUrl}}/api/roomtypes/1
+
+### Törlés, ha nincs hozzá szoba (előbb hozzon létre egy újat, majd cserélje ki az azonosítót) -> 204
+DELETE {{baseUrl}}/api/roomtypes/5
+
+
+###  SZOBÁK 
+
+### Lista -> 200
+GET {{baseUrl}}/api/rooms
+
+### Szűrés: 2. emelet, aktív szobák, emelet szerint rendezve -> 200
+GET {{baseUrl}}/api/rooms?floor=2&isActive=true&sortBy=floor
+
+### Szűrés szobatípusra -> 200
+GET {{baseUrl}}/api/rooms?roomTypeId=2&page=1&pageSize=2
+
+### Egy szoba -> 200
+GET {{baseUrl}}/api/rooms/1
+
+### Nem létező szoba -> 404
+GET {{baseUrl}}/api/rooms/999
+
+### Új szoba -> 201
+POST {{baseUrl}}/api/rooms
+Content-Type: application/json
+
+{
+  "number": "303",
+  "floor": 3,
+  "roomTypeId": 2,
+  "isActive": true
+}
+
+### Nem létező szobatípus -> 400
+POST {{baseUrl}}/api/rooms
+Content-Type: application/json
+
+{
+  "number": "304",
+  "floor": 3,
+  "roomTypeId": 999,
+  "isActive": true
+}
+
+### Már létező szobaszám -> 409
+POST {{baseUrl}}/api/rooms
+Content-Type: application/json
+
+{
+  "number": "101",
+  "floor": 1,
+  "roomTypeId": 1,
+  "isActive": true
+}
+
+### Módosítás (a 301-es szoba újra aktív) -> 204
+PUT {{baseUrl}}/api/rooms/7
+Content-Type: application/json
+
+{
+  "number": "301",
+  "floor": 3,
+  "roomTypeId": 3,
+  "isActive": true
+}
+
+### Törlés, de van hozzá foglalás -> 409
+DELETE {{baseUrl}}/api/rooms/1
+
+### Törlés foglalás nélküli szobára (a 7-es szobának nincs foglalása) -> 204
+DELETE {{baseUrl}}/api/rooms/7
+
+
+###  VENDÉGEK 
+
+### Lista -> 200
+GET {{baseUrl}}/api/guests
+
+### Keresés névre, regisztráció ideje szerint csökkenően -> 200
+GET {{baseUrl}}/api/guests?search=a&sortBy=registeredAt&desc=true
+
+### Hibás lapozás -> 400
+GET {{baseUrl}}/api/guests?page=0
+
+### Egy vendég -> 200
+GET {{baseUrl}}/api/guests/1
+
+### Nem létező vendég -> 404
+GET {{baseUrl}}/api/guests/999
+
+### Új vendég -> 201
+POST {{baseUrl}}/api/guests
+Content-Type: application/json
+
+{
+  "name": "Varga Bence",
+  "email": "bence.varga@example.com",
+  "phone": "+36301112222"
+}
+
+### Hibás e-mail cím -> 400
+POST {{baseUrl}}/api/guests
+Content-Type: application/json
+
+{
+  "name": "Hibás Eszter",
+  "email": "ez-nem-email"
+}
+
+### Már létező e-mail cím -> 409
+POST {{baseUrl}}/api/guests
+Content-Type: application/json
+
+{
+  "name": "Másik Anna",
+  "email": "anna.kovacs@example.com"
+}
+
+### Módosítás -> 204
+PUT {{baseUrl}}/api/guests/3
+Content-Type: application/json
+
+{
+  "name": "Szabó Eszter",
+  "email": "eszter.szabo@example.com",
+  "phone": "+36205554444"
+}
+
+### Törlés, de van hozzá foglalás -> 409
+DELETE {{baseUrl}}/api/guests/1
+
+### ebben segitett az ai
