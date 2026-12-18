@@ -33,14 +33,14 @@ erDiagram
         int PricePerNight "pozitiv, Ft"
         string Description "nem kotelezo"
     }
-    Room {
+    room {
         int Id PK
         string Number "egyedi"
         int Floor
         int RoomTypeId FK
         bool IsActive
     }
-    Guest {
+    guest {
         int Id PK
         string Name "max 100"
         string Email "egyedi"
@@ -58,7 +58,7 @@ erDiagram
         int TotalPrice "nem negativ, Ft"
         datetime CreatedAt
     }
-    Review {
+    review {
         int Id PK
         int BookingId FK "egyedi"
         int Rating "1-5"
