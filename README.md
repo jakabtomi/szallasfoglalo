@@ -19,7 +19,7 @@ van bennuk sikeres es hibas keres is.
 
 ## Adatmodell
 
-mermaid
+```mermaid
 erDiagram
     RoomType ||--o{ Room : "szobai"
     Room ||--o{ Booking : "foglalasai"
@@ -65,7 +65,7 @@ erDiagram
         string Comment "nem kotelezo"
         datetime CreatedAt
     }
-
+```
 
 a megszoritasok (kotelezo mezok, egyedi ertekek, ertektartomanyok) az adatbazisban is be vannak allitva.
 az arakat egesz szamkent, forintban tarolom, mert az SQLite nem szereti a decimal tipust. :(
@@ -88,14 +88,14 @@ foglalasok, szabad szobak keresese, kimutatasok:
 
 ## Vegpontok
 
-a listak rendezhetok es lapozhatok (page, pageSize, sortBy, desc), a valaszban benne van az osszes talalat szama (totalCount).
+a listak rendezhetok es lapozhatok (page, pageSiz`, sortBy, desc), a valaszban benne van az osszes talalat szama (totalCount).
 
 - GET /api/roomtypes – lista (szures: minCapacity)
 - GET /api/roomtypes/{id} – egy szobatipus
 - POST /api/roomtypes – uj szobatipus
 - PUT /api/roomtypes/{id} – modositas
 - DELETE /api/roomtypes/{id} – torles
-- GET /api/rooms – lista (szures: roomTypeId, floor, isActive)
+- GET /api/rooms – lista (szures: roomTypeId`, floor, isActive)
 - GET /api/rooms/{id} – egy szoba
 - POST /api/rooms – uj szoba
 - PUT /api/rooms/{id} – modositas
