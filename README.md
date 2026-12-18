@@ -1,6 +1,5 @@
 # Szallasfoglalo
-
- # Jakab Tamás Readme és önértékelés
+# Jakab Tamás Readme es onertekeles
 
 kis panzio foglalasi rendszerenek REST API-ja, iskolai csapatprojekt.
 .NET 10, ASP.NET Core Web API, Entity Framework Core, SQLite.
@@ -21,6 +20,7 @@ van bennuk sikeres es hibas keres is.
 
 ## Adatmodell
 
+```mermaid
 erDiagram
     RoomType ||--o{ Room : "van"
     Room ||--o{ Booking : "van"
@@ -66,6 +66,7 @@ erDiagram
         string Comment
         datetime CreatedAt
     }
+```
 a megszoritasok (kotelezo mezok, egyedi ertekek, ertektartomanyok) az adatbazisban is be vannak allitva.
 az arakat egesz szamkent, forintban tarolom, mert az SQLite nem szereti a decimal tipust. :(
 
