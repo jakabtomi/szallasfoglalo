@@ -1,48 +1,51 @@
-# Jakab Tamás Readme és önértékelés
+# Szallasfoglalo
 
-# Szállásfoglaló rendszer REST API
+ # Jakab Tamás Readme és önértékelés
 
-Kis panzió foglalási rendszerének REST API-ja, iskolai csapatprojekt. .NET 10, ASP.NET Core Web API, Entity Framework Core, SQLite.
+kis panzio foglalasi rendszerenek REST API-ja, iskolai csapatprojekt.
+.NET 10, ASP.NET Core Web API, Entity Framework Core, SQLite.
 
-## Indítás
+## Inditas
 
-- Kell hozzá a .NET 10 SDK.
-- Abba a mappába kell menni, ahol a `szallasfoglalo.csproj` van.
-- Indítás: `dotnet run`
-- Az API itt fut: [http://localhost:5080](http://localhost:5080).
+  kell hozza a .NET 10 SDK
+ abba a mappaba kell menni, ahol a szallasfoglalo.csproj van
+ inditas: dotnet run
+ az API itt fut: http://localhost:5080
 
-Induláskor a program létrehozza a `pension.db` adatbázist, és feltölti kezdő adatokkal (4 szobatípus, 8 szoba, 5 vendég, 10 foglalás, 4 értékelés). Újrakezdéshez töröljük a `pension.db` fájlt, és indítsuk újra a programot.
+induláskor a program letrehozza a pension.db adatbazist es feltolti kezdo adatokkal
+(4 szobatipus, 8 szoba, 5 vendeg, 10 foglalas, 4 ertekeles). szoval megvan a minimum
+ujrakezdeshez toroljuk a pension.db fajlt es inditsuk ujra a programot.
 
-Kipróbálni a `.http` fájlokkal lehet (`api-tesztek-alap.http`, `api-tesztek-ertekelesek.http`), amelyekben sikeres és hibás kérések is vannak.
+kiprobalni a .http fajlokkal lehet (api-tesztek-alap.http, api-tesztek-ertekelesek.http),
+van bennuk sikeres es hibas keres is.
 
 ## Adatmodell
 
-```mermaid
 erDiagram
-    RoomType ||--o{ Room : "szobái"
-    Room ||--o{ Booking : "foglalásai"
-    Guest ||--o{ Booking : "foglalásai"
-    Booking ||--o| Review : "értékelése"
+    RoomType ||--o{ Room : "van"
+    Room ||--o{ Booking : "van"
+    Guest ||--o{ Booking : "foglal"
+    Booking ||--o| Review : "van"
 
     RoomType {
         int Id PK
-        string Name "egyedi, max 50"
-        int Capacity "1-10"
-        int PricePerNight "pozitív, Ft"
-        string Description "nem kötelező"
+        string Name
+        int Capacity
+        int PricePerNight
+        string Description
     }
     Room {
         int Id PK
-        string Number "egyedi"
+        string Number
         int Floor
         int RoomTypeId FK
         bool IsActive
     }
     Guest {
         int Id PK
-        string Name "max 100"
-        string Email "egyedi"
-        string Phone "nem kötelező"
+        string Name
+        string Email
+        string Phone
         datetime RegisteredAt
     }
     Booking {
@@ -50,93 +53,81 @@ erDiagram
         int GuestId FK
         int RoomId FK
         date CheckIn
-        date CheckOut "később, mint CheckIn"
-        int NumberOfGuests "min 1"
+        date CheckOut
+        int NumberOfGuests
         string Status
-        int TotalPrice "nem negatív, Ft"
+        int TotalPrice
         datetime CreatedAt
     }
     Review {
         int Id PK
-        int BookingId FK "egyedi"
-        int Rating "1-5"
-        string Comment "nem kötelező"
+        int BookingId FK
+        int Rating
+        string Comment
         datetime CreatedAt
     }
-```
+a megszoritasok (kotelezo mezok, egyedi ertekek, ertektartomanyok) az adatbazisban is be vannak allitva.
+az arakat egesz szamkent, forintban tarolom, mert az SQLite nem szereti a decimal tipust. :(
 
-A megszorítások (kötelező mezők, egyedi értékek, értéktartományok) az adatbázisban is be vannak állítva. Az árakat egész számként, forintban tárolom, mert az SQLite nem szereti a `decimal` típust.
+## Torles
 
-## Törlés
+szobatipust, szobat es vendeget nem lehet torolni, ha tartozik hozzajuk adat. ilyenkor 409 hiba jon.
+igy nem vesznek el a foglalasi elozmenyek. szobanal torles helyett inaktivalni lehet (IsActive = false).
+az ertekeles a foglalashoz tartozik, ezert azzal egyutt torlodik.
 
-Szobatípust, szobát és vendéget nem lehet törölni, ha tartozik hozzájuk adat. Ilyenkor 409-es hiba jön, így nem vesznek el a foglalási előzmények. Szobánál törlés helyett inaktiválni lehet (`IsActive = false`). Az értékelés a foglaláshoz tartozik, ezért azzal együtt törlődik.
+## Uzleti szabalyok
 
-## Üzleti szabályok
+ertekelesek (az en reszem):
+- ertekelest csak lezarult (kijelentkezett) foglalasra lehet adni, kulonben 422
+- egy foglalashoz csak egy ertekeles adhato, kulonben 409
+- a pontszam 1 es 5 kozott lehet, kulonben 400
 
-### Értékelések (Jakab Tamás része)
+foglalasok, szabad szobak keresese, kimutatasok:
+- Szabi resze
 
-- Értékelést csak lezárult (kijelentkezett) foglalásra lehet adni, különben 422.
-- Egy foglaláshoz csak egy értékelés adható, különben 409.
-- A pontszám 1 és 5 között lehet, különben 400.
+## Vegpontok
 
-### Foglalások, szabad szobák keresése, kimutatások
+a listak rendezhetok es lapozhatok (page, pageSiz`, sortBy, desc), a valaszban benne van az osszes talalat szama (totalCount).
 
-- Oláh Szabolcs része.
+- GET /api/roomtypes – lista (szures: minCapacity)
+- GET /api/roomtypes/{id} – egy szobatipus
+- POST /api/roomtypes – uj szobatipus
+- PUT /api/roomtypes/{id} – modositas
+- DELETE /api/roomtypes/{id} – torles
+- GET /api/rooms – lista (szures: roomTypeId`, floor, isActive)
+- GET /api/rooms/{id} – egy szoba
+- POST /api/rooms – uj szoba
+- PUT /api/rooms/{id} – modositas
+- DELETE /api/rooms/{id} – torles
+- GET /api/guests – lista (kereses nevre: search)
+- GET /api/guests/{id} – egy vendeg
+- POST /api/guests – uj vendeg
+- PUT /api/guests/{id} – modositas
+- DELETE /api/guests/{id} – torles
+- GET /api/reviews – lista (szures: roomId, minRating)
+- GET /api/reviews/{id} – egy ertekeles
+- POST /api/reviews – uj ertekeles
+- foglalasok, szabad szobak, kimutatasok: Szabi resze
 
-## Végpontok
+statuszkodok: `200 siker, 201 letrehozva, 204 modositva/torolve, 400 hibas adat, 404 nincs ilyen, 409 utkozes, 422 uzleti szabaly miatt nem lehet.
 
-A listák rendezhetők és lapozhatók (`page`, `pageSize`, `sortBy`, `desc`), a válaszban benne van az összes találat száma (`totalCount`).
+## Felhasznalt forrasok
 
-- `GET /api/roomtypes` – lista (szűrés: `minCapacity`)
-- `GET /api/roomtypes/{id}` – egy szobatípus
-- `POST /api/roomtypes` – új szobatípus
-- `PUT /api/roomtypes/{id}` – módosítás
-- `DELETE /api/roomtypes/{id}` – törlés
-- `GET /api/rooms` – lista (szűrés: `roomTypeId`, `floor`, `isActive`)
-- `GET /api/rooms/{id}` – egy szoba
-- `POST /api/rooms` – új szoba
-- `PUT /api/rooms/{id}` – módosítás
-- `DELETE /api/rooms/{id}` – törlés
-- `GET /api/guests` – lista (keresés névre: `search`)
-- `GET /api/guests/{id}` – egy vendég
-- `POST /api/guests` – új vendég
-- `PUT /api/guests/{id}` – módosítás
-- `DELETE /api/guests/{id}` – törlés
-- `GET /api/reviews` – lista (szűrés: `roomId`, `minRating`)
-- `GET /api/reviews/{id}` – egy értékelés
-- `POST /api/reviews` – új értékelés
-- Foglalások, szabad szobák, kimutatások: Oláh Szabolcs része.
+- Microsoft dokumentacio: ASP.NET Core, Entity Framework Core
+- w3schools
+- a kodban segitett a magyarazasban a Claude es a Gemini AI ,
 
-### Státuszkódok
+## Onertekeles
 
-`200` siker, `201` létrehozva, `204` módosítva/törölve, `400` hibás adat, `404` nincs ilyen, `409` ütközés, `422` üzleti szabály miatt nem lehet.
+A projektet ketten csinaltuk. Az en reszem az adatbazis (entitasok, megszoritasok, migraciok, kezdeti adatok), a szobatipusok, szobak es vendegek kezelese, az ertekelesek, a README es a hozzajuk tartozo .http tesztek volt. A foglalasokat es a kimutatasokat a csapattarsam csinalta.
 
-## Felhasznált források
+Mi sikerult: Az adatbazis migraciokkal jon letre, es a megszoritasok az adatbazisban is mukodnek. A listak szurhetok, rendezhetok es lapozhatok. Az API DTO-kat ad vissza, es kulon statuszkodot ad a hibakra (404, 409, 422). A torlesnel ugy dontottem, hogy kapcsolodo adat mellett nem lehet torolni, hogy a foglalasi elozmenyek megmaradjanak.
 
-- Microsoft dokumentáció: ASP.NET Core, Entity Framework Core
-- W3Schools
-- A kód elkészítésében és magyarázatában Claude és Gemini AI segített.
+Mi okozott nehezseget: A .http fajlt eloszor nem ertettem majd tobbszori ai segitseggel sikerult csak. A Gitnel egy agvaltas utan egy fajl eltunt, es a commitjaimat sem lattam a profilomon, mert rossz nev volt beallitva. A migraciokat csak lassan ertettem meg.
 
-## Önértékelés
+AI-segitseg: A kod elkeszitesehez foleg inkabb ott a http fájloknál kellett a segitseg mert nem ertettem es a hibak megertesehez ai gemini meg claude segitseget hasznaltam. 
 
-A projektet ketten csináltuk. Az én részem az adatbázis (entitások, megszorítások, migrációk, kezdeti adatok), a szobatípusok, szobák és vendégek kezelése, az értékelések, a README és a hozzájuk tartozó `.http` tesztek volt. A foglalásokat és a kimutatásokat a csapattársam, Oláh Szabolcs készítette.
-
-### Mi sikerült?
-
-Az adatbázis migrációkkal jön létre, és a megszorítások az adatbázisban is működnek. A listák szűrhetők, rendezhetők és lapozhatók. Az API DTO-kat ad vissza, és külön státuszkódot ad a hibákra (404, 409, 422). A törlésnél úgy döntöttem, hogy kapcsolódó adat mellett nem lehet törölni, hogy a foglalási előzmények megmaradjanak.
-
-### Mi okozott nehézséget?
-
-A `.http` fájlt először nem értettem, majd többszöri AI-segítséggel sikerült csak. A Gitnél egy ág váltása után egy fájl eltűnt, és a commitjaimat sem láttam a profilomon, mert rossz név volt beállítva. A migrációkat is csak lassan értettem meg.
-
-### AI-segítség
-
-A kód elkészítéséhez főleg a `.http` fájloknál kellett segítség, mert nem értettem őket, illetve a hibák megértéséhez Gemini és Claude segítségét használtam.
-
-### Mit csinálnék másképp?
-
-A `.http` fájlt már az elején elkezdeném használni, és írnék automatizált teszteket is.
-
+Mit csinalnek maskepp: Az .http fajlt mar az elejen elkezdenem hasznalni, es irnek automatizalt teszteket is.
 
 ---
 
