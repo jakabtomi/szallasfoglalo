@@ -33,14 +33,14 @@ erDiagram
         int PricePerNight "pozitiv, Ft"
         string Description "nem kotelezo"
     }
-    room {
+    Room {
         int Id PK
         string Number "egyedi"
         int Floor
         int RoomTypeId FK
         bool IsActive
     }
-    guest {
+    Guest {
         int Id PK
         string Name "max 100"
         string Email "egyedi"
@@ -58,7 +58,7 @@ erDiagram
         int TotalPrice "nem negativ, Ft"
         datetime CreatedAt
     }
-    review {
+    Review {
         int Id PK
         int BookingId FK "egyedi"
         int Rating "1-5"
@@ -110,7 +110,7 @@ a listak rendezhetok es lapozhatok (page, pageSiz`, sortBy, desc), a valaszban b
 - POST /api/reviews – uj ertekeles
 - foglalasok, szabad szobak, kimutatasok: Szabi resze
 
-statuszkodok: 200 siker, 201 letrehozva, 204 modositva/torolve, 400 hibas adat, 404 nincs ilyen, 409 utkozes, 422 uzleti szabaly miatt nem lehet.
+statuszkodok: `200 siker, 201 letrehozva, 204 modositva/torolve, 400 hibas adat, 404 nincs ilyen, 409 utkozes, 422 uzleti szabaly miatt nem lehet.
 
 ## Felhasznalt forrasok
 
